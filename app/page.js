@@ -14,10 +14,12 @@ import useLang from './components/useLang';
 
 const CALENDLY = 'https://calendly.com/alejandro-marcos-teamheretics/30min';
 const ROTATE_MS = 1800;
-// Anillo decorativo de la portada: miniaturas de las piezas de "Lo que hago".
+// Anillo decorativo de la portada: piezas de "Lo que hago".
+// 'v' = vídeo (clip corto en bucle, sin sonido) · 'p' = foto fija.
 const ORBIT = [
-  'heretics-spot-2027', 'genlayer-1', 'julio', 'heretics-belaguer', 'club113-1', 'heretics-anillo', 'coolermaster',
-  'genlayer-2', 'heretics-warburton', 'movistar', 'hub', 'heretics-chaqueta', 'game-mgx', 'machinima',
+  ['heretics-spot-2027', 'v'], ['julio', 'p'], ['genlayer-1', 'v'], ['heretics-belaguer', 'v'], ['heretics-anillo', 'p'],
+  ['club113-1', 'v'], ['coolermaster', 'v'], ['genlayer-2', 'v'], ['heretics-chaqueta', 'p'], ['heretics-warburton', 'v'],
+  ['movistar', 'v'], ['hub', 'v'], ['machinima', 'p'], ['game-mgx', 'v'],
 ];
 const WORD_KEYS = ['marca', 'comunidad', 'cultura']; // mismo orden que UI.*.words
 
@@ -110,6 +112,22 @@ export default function Page() {
   const [i, setI] = useState(0);
   const [venn, setVenn] = useState(false); // titular <-> diagrama
   const sectionRef = useRef(null);
+  const orbitRef = useRef(null);
+
+  // Los clips del anillo: asegurar que arrancan (silenciados) y pausarlos si no se ven.
+  useEffect(() => {
+    const el = orbitRef.current;
+    if (!el) return;
+    const vids = [...el.querySelectorAll('video')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    vids.forEach((v) => { v.muted = true; });
+    if (still) { vids.forEach((v) => v.pause()); return; }
+    const io = new IntersectionObserver(([e]) => {
+      vids.forEach((v) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -209,19 +227,26 @@ export default function Page() {
       </header>
 
       <main className="home-main">
-        <div className="home-orbit rise" aria-hidden="true">
+        <div className="rise" aria-hidden="true">
+        <div className="home-orbit" ref={orbitRef}>
           <div className="orbit-tilt">
             <div className="orbit-spin">
-              {ORBIT.map((name, n) => (
+              {ORBIT.map(([name, kind], n) => (
                 <span key={name} className="orbit-tile" style={{ '--a': `${(360 / ORBIT.length) * n}deg` }}>
-                  <img src={`/assets/orbit/${name}.jpg`} alt="" width="240" height="240" loading="eager" />
+                  {kind === 'v' ? (
+                    <video src={`/assets/orbit/${name}.mp4`} poster={`/assets/orbit/${name}.jpg`} muted loop playsInline autoPlay preload="auto" tabIndex={-1} />
+                  ) : (
+                    <img src={`/assets/orbit/${name}.jpg`} alt="" />
+                  )}
                 </span>
               ))}
             </div>
           </div>
+          <span className="orbit-fog" />
           <div className="orbit-photo media">
             <img src="/assets/foto-alejandro.jpg" alt="" />
           </div>
+        </div>
         </div>
         <p className="home-intro rise">
           <span className="home-name">{u.name}</span> ·{' '}

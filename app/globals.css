@@ -1359,16 +1359,18 @@ strong, b { font-weight: 500; }
 
 /* =============================================
    Portada: anillo 3D de piezas de "Lo que hago" girando alrededor de la foto.
+   Los vídeos se mueven dentro de su pieza; las fotos, fijas.
    Puramente decorativo (aria-hidden, sin interacción).
    ============================================= */
 .home-orbit {
-  --r: clamp(120px, 34vw, 168px);   /* radio del anillo */
-  --tile: clamp(40px, 11.5vw, 56px);
+  --r: clamp(128px, 37vw, 196px);    /* radio del anillo */
+  --tw: clamp(54px, 15.5vw, 84px);   /* ancho de cada pieza (4:3) */
+  --th: calc(var(--tw) * 0.75);
   position: relative;
-  height: calc(var(--r) * 0.9 + var(--tile));
-  margin: 0 auto 40px;
-  perspective: 900px;
-  perspective-origin: 50% 40%;
+  height: calc(var(--r) * 0.86 + var(--th));
+  margin: 0 auto 44px;
+  perspective: 1100px;
+  perspective-origin: 50% 35%;
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -1382,10 +1384,10 @@ strong, b { font-weight: 500; }
   transform-style: preserve-3d;
 }
 .orbit-tilt {
-  transform: rotateZ(-12deg) rotateX(-22deg);
+  transform: rotateZ(-10deg) rotateX(-20deg);
 }
 .orbit-spin {
-  animation: orbit-spin 48s linear infinite;
+  animation: orbit-spin 60s linear infinite;
   will-change: transform;
 }
 @keyframes orbit-spin {
@@ -1394,20 +1396,29 @@ strong, b { font-weight: 500; }
 }
 .orbit-tile {
   position: absolute;
-  left: calc(var(--tile) / -2);
-  top: calc(var(--tile) / -2);
-  width: var(--tile);
-  height: var(--tile);
-  border-radius: 4px;
+  left: calc(var(--tw) / -2);
+  top: calc(var(--th) / -2);
+  width: var(--tw);
+  height: var(--th);
+  border-radius: 5px;
   overflow: hidden;
-  background: var(--control-rest);
+  background: #111;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
   transform: rotateY(var(--a)) translateZ(var(--r));
 }
-.orbit-tile img {
+.orbit-tile img,
+.orbit-tile video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* velo blanco en el plano central: lo que pasa por detrás se ve atenuado, y da profundidad */
+.orbit-fog {
+  position: absolute;
+  inset: -6px 0;
+  background: rgba(255, 255, 255, 0.62);
+  transform: translateZ(-30px) scale(1.03);
 }
 .orbit-photo {
   position: absolute;
@@ -1415,7 +1426,7 @@ strong, b { font-weight: 500; }
   top: 50%;
   width: clamp(64px, 20vw, 92px);
   height: clamp(64px, 20vw, 92px);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) translateZ(30px) scale(0.973);
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-spin { animation: none; }
