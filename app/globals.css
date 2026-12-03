@@ -1356,3 +1356,67 @@ strong, b { font-weight: 500; }
     zoom: 1.1;
   }
 }
+
+/* =============================================
+   Portada: anillo 3D de piezas de "Lo que hago" girando alrededor de la foto.
+   Puramente decorativo (aria-hidden, sin interacción).
+   ============================================= */
+.home-orbit {
+  --r: clamp(120px, 34vw, 168px);   /* radio del anillo */
+  --tile: clamp(40px, 11.5vw, 56px);
+  position: relative;
+  height: calc(var(--r) * 0.9 + var(--tile));
+  margin: 0 auto 40px;
+  perspective: 900px;
+  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.orbit-tilt,
+.orbit-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.orbit-tilt {
+  transform: rotateZ(-12deg) rotateX(-22deg);
+}
+.orbit-spin {
+  animation: orbit-spin 48s linear infinite;
+  will-change: transform;
+}
+@keyframes orbit-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-360deg); }
+}
+.orbit-tile {
+  position: absolute;
+  left: calc(var(--tile) / -2);
+  top: calc(var(--tile) / -2);
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--control-rest);
+  transform: rotateY(var(--a)) translateZ(var(--r));
+}
+.orbit-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.orbit-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(64px, 20vw, 92px);
+  height: clamp(64px, 20vw, 92px);
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin { animation: none; }
+}

@@ -14,6 +14,11 @@ import useLang from './components/useLang';
 
 const CALENDLY = 'https://calendly.com/alejandro-marcos-teamheretics/30min';
 const ROTATE_MS = 1800;
+// Anillo decorativo de la portada: miniaturas de las piezas de "Lo que hago".
+const ORBIT = [
+  'heretics-spot-2027', 'genlayer-1', 'julio', 'heretics-belaguer', 'club113-1', 'heretics-anillo', 'coolermaster',
+  'genlayer-2', 'heretics-warburton', 'movistar', 'hub', 'heretics-chaqueta', 'game-mgx', 'machinima',
+];
 const WORD_KEYS = ['marca', 'comunidad', 'cultura']; // mismo orden que UI.*.words
 
 const SOCIALS = [
@@ -204,10 +209,18 @@ export default function Page() {
       </header>
 
       <main className="home-main">
-        <div className="home-photo rise">
-          <span className="loader" />
-          <div className="media">
-            <img src="/assets/foto-alejandro.jpg" alt="Alejandro Marcos" />
+        <div className="home-orbit rise" aria-hidden="true">
+          <div className="orbit-tilt">
+            <div className="orbit-spin">
+              {ORBIT.map((name, n) => (
+                <span key={name} className="orbit-tile" style={{ '--a': `${(360 / ORBIT.length) * n}deg` }}>
+                  <img src={`/assets/orbit/${name}.jpg`} alt="" width="240" height="240" loading="eager" />
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="orbit-photo media">
+            <img src="/assets/foto-alejandro.jpg" alt="" />
           </div>
         </div>
         <p className="home-intro rise">
