@@ -996,7 +996,7 @@ strong, b { font-weight: 500; }
 .home-h1-word { justify-self: start; background: var(--accent); padding: 0 10px; white-space: nowrap; }
 
 .home-nav {
-  margin-top: 80px;
+  margin-top: 56px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1092,7 +1092,7 @@ strong, b { font-weight: 500; }
 }
 
 .home-foot {
-  margin-top: 80px;
+  margin-top: 56px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1191,7 +1191,7 @@ strong, b { font-weight: 500; }
   position: relative;
   display: block;
   width: 100%;
-  height: calc(var(--h1) * 1.25);
+  height: calc(var(--h1) * 2.6);
   margin: 0;
   padding: 0;
   border: 0;
@@ -1221,22 +1221,24 @@ strong, b { font-weight: 500; }
   will-change: transform, opacity;
   backface-visibility: hidden;
 }
+/* titular en dos líneas: arriba la frase, debajo la palabra resaltada, las dos centradas */
 .stage-lead {
-  right: calc(50% + 0.175em);
-  transform: translate3d(0, 0, 0);
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
   transition: opacity 350ms ease 300ms, transform 650ms var(--ease);
 }
 .is-venn .stage-lead {
   opacity: 0;
-  transform: translate3d(-24px, 0, 0);
+  transform: translate3d(-50%, -14px, 0);
   transition: opacity 200ms ease, transform 650ms var(--ease);
 }
 .stage-word {
-  left: calc(50% + 0.175em);
+  left: 50%;
+  top: calc(var(--h1) * 1.35);
   padding: 0 10px;
   background-color: var(--accent);
   opacity: 0;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(-50%, 0, 0) scale(1);
   transition: opacity 300ms ease, transform 650ms var(--ease);
 }
 .stage-word.is-active {
@@ -1248,13 +1250,13 @@ strong, b { font-weight: 500; }
   transition: opacity 320ms ease 140ms, transform 650ms var(--ease);
 }
 .is-venn .w-cultura {
-  transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.325 - var(--h1) * 0.625), 0) scale(0.34);
+  transform: translate3d(-50%, calc(var(--vh) * 0.325 - var(--h1) * 1.975), 0) scale(0.34);
 }
 .is-venn .w-marca {
-  transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.5 - var(--h1) * 0.625), 0) scale(0.34);
+  transform: translate3d(-50%, calc(var(--vh) * 0.5 - var(--h1) * 1.975), 0) scale(0.34);
 }
 .is-venn .w-comunidad {
-  transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.675 - var(--h1) * 0.625), 0) scale(0.34);
+  transform: translate3d(-50%, calc(var(--vh) * 0.675 - var(--h1) * 1.975), 0) scale(0.34);
 }
 
 /* --- diagrama: capa de tamaño fijo, no depende de la altura animada --- */
