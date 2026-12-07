@@ -1,4 +1,5 @@
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
   title: 'Alejandro Marcos · Creative strategy',
@@ -45,6 +46,8 @@ export default function RootLayout({ children }) {
           }}
         />
         {children}
+        {/* Analítica de Vercel: sin cookies; los datos solo se ven en el panel de Vercel */}
+        <Analytics />
       </body>
     </html>
   );
