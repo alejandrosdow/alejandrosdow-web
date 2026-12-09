@@ -45,7 +45,8 @@ const UI = {
     words: ['marca.', 'comunidad.', 'cultura.'],
     tech: 'Tecnología',
     biz: 'Negocio',
-    vennOpen: 'Ver cómo se cruzan marca, comunidad y cultura con tecnología y negocio',
+    ent: 'Entretenimiento',
+    vennOpen: 'Ver cómo se cruzan marca, comunidad y cultura con tecnología y negocio, todo dentro del entretenimiento',
     vennClose: 'Volver al titular',
     full: 'Crafteo marca, comunidad y cultura.',
     tabs: { cosmo: 'Cómo pienso', hago: 'Lo que hago', biblio: 'Biblioteca' },
@@ -65,7 +66,8 @@ const UI = {
     words: ['brand.', 'community.', 'culture.'],
     tech: 'Technology',
     biz: 'Business',
-    vennOpen: 'See how brand, community and culture meet technology and business',
+    ent: 'Entertainment',
+    vennOpen: 'See how brand, community and culture meet technology and business, all within entertainment',
     vennClose: 'Back to the headline',
     full: 'I craft brand, community and culture.',
     tabs: { cosmo: 'How I think', hago: 'What I do', biblio: 'Library' },
@@ -277,18 +279,20 @@ export default function Page() {
             </span>
           ))}
           <span className="stage-venn" aria-hidden="true">
-            <svg className="stage-svg" viewBox="0 0 1000 563">
+            <svg className="stage-svg" viewBox="100 -118.5 800 800">
               <path className="stage-lens" d="M391.2 281.5 A128 128 0 0 1 608.8 281.5 A128 128 0 0 1 391.2 281.5 Z" />
               <circle className="stage-c c1" cx="411" cy="281.5" r="236" pathLength="1" />
               <circle className="stage-c c2" cx="589" cy="281.5" r="236" pathLength="1" />
               <circle className="stage-c c3" cx="500" cy="214" r="128" pathLength="1" />
               <circle className="stage-c c4" cx="500" cy="349" r="128" pathLength="1" />
+              <circle className="stage-c c0" cx="500" cy="281.5" r="384" pathLength="1" />
             </svg>
             {WORD_KEYS.map((k, n) => (
               <span key={k} className={`stage-lab l-${k}`}>{u.words[n].replace(/\.$/, '')}</span>
             ))}
             <span className="stage-lab l-tech">{u.tech}</span>
             <span className="stage-lab l-biz">{u.biz}</span>
+            <span className="stage-lab l-ent">{u.ent}</span>
           </span>
         </button>
 

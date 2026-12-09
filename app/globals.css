@@ -1180,14 +1180,15 @@ strong, b { font-weight: 500; }
 
 /* =============================================
    Portada: el titular se convierte en el diagrama
-   (cultura + comunidad = marca, entre tecnología y negocio)
+   (cultura + comunidad = marca, entre tecnología y negocio,
+   y todo dentro del entretenimiento)
    Solo se animan transform y opacity (más la altura del bloque),
    para que vaya fluido también en móvil.
    ============================================= */
 .home-stage {
   --h1: clamp(24px, 6vw, 48px);
   --lab: clamp(8px, 2.1vw, 13px);
-  --vh: min(360px, calc((100vw - 48px) * 0.563));
+  --vh: min(460px, calc(100vw - 48px)); /* el diagrama es cuadrado */
   position: relative;
   display: block;
   width: 100%;
@@ -1248,13 +1249,13 @@ strong, b { font-weight: 500; }
   transition: opacity 320ms ease 140ms, transform 650ms var(--ease);
 }
 .is-venn .w-cultura {
-  transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.325 - var(--h1) * 0.625), 0) scale(0.34);
+  transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.377 - var(--h1) * 0.625), 0) scale(0.34);
 }
 .is-venn .w-marca {
   transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.5 - var(--h1) * 0.625), 0) scale(0.34);
 }
 .is-venn .w-comunidad {
-  transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.675 - var(--h1) * 0.625), 0) scale(0.34);
+  transform: translate3d(calc(-50% - 0.175em), calc(var(--vh) * 0.623 - var(--h1) * 0.625), 0) scale(0.34);
 }
 
 /* --- diagrama: capa de tamaño fijo, no depende de la altura animada --- */
@@ -1262,7 +1263,7 @@ strong, b { font-weight: 500; }
   position: absolute;
   top: 0;
   left: 50%;
-  width: calc(var(--vh) / 0.563);
+  width: var(--vh);
   height: var(--vh);
   transform: translateX(-50%);
   pointer-events: none;
@@ -1292,6 +1293,7 @@ strong, b { font-weight: 500; }
 .is-venn .c4 { transition-delay: 260ms; }
 .is-venn .c1 { transition-delay: 380ms; }
 .is-venn .c2 { transition-delay: 480ms; }
+.is-venn .c0 { transition-delay: 600ms; transition-duration: 1200ms, 150ms; }
 .stage-lens {
   fill: var(--accent);
   opacity: 0;
@@ -1321,12 +1323,14 @@ strong, b { font-weight: 500; }
   transform: translate3d(-50%, -50%, 0) scale(1);
   transition: opacity 380ms ease 300ms, transform 650ms var(--ease) 120ms;
 }
-.l-cultura { top: 32.5%; }
-.l-comunidad { top: 67.5%; }
-.l-tech { left: 27%; }
-.l-biz { left: 73%; }
+.l-cultura { top: 37.7%; }
+.l-comunidad { top: 62.3%; }
+.l-tech { left: 21.25%; }
+.l-biz { left: 78.75%; }
+.l-ent { top: 11.1%; }
 .stage-lab.l-tech,
-.stage-lab.l-biz {
+.stage-lab.l-biz,
+.stage-lab.l-ent {
   transform: translate3d(-50%, -50%, 0);
 }
 .is-venn .stage-lab.l-tech,
@@ -1334,12 +1338,16 @@ strong, b { font-weight: 500; }
   transform: translate3d(-50%, -50%, 0);
   transition: opacity 450ms ease 650ms;
 }
+.is-venn .stage-lab.l-ent {
+  transform: translate3d(-50%, -50%, 0);
+  transition: opacity 500ms ease 1000ms;
+}
 @media (max-width: 480px) {
   .stage-lab {
     letter-spacing: 0.06em;
   }
-  .l-tech { left: 27.5%; }
-  .l-biz { left: 72.5%; }
+  .l-tech { left: 21.75%; }
+  .l-biz { left: 78.25%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-stage,
